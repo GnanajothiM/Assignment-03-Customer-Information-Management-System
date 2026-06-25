@@ -1,0 +1,113 @@
+customer_name = input("Enter customer name: ")
+upper_name = customer_name.upper()
+print("Uppercase:", upper_name)
+lower_name = customer_name.lower()
+print("Lowercase:", lower_name)
+clean_name = customer_name.strip()
+print("Without spaces:", clean_name)
+char_count = len(clean_name)
+print("Character count:", char_count)
+word = input("Enter word to check: ")
+if word.lower() in clean_name.lower():
+    print("Word exists in the customer name")
+else:
+    print("Word not found")
+    
+    
+customers = ["Ram", "Priya", "Kumar", "Anu"]
+print("Original List:", customers)
+customers.append("John")
+print("After Adding:", customers)
+customers.remove("Kumar")
+print("After Removing:", customers)
+customers.sort()
+print("Sorted List:", customers)
+print("Total Customers:", len(customers))
+print("First Customer:", customers[0])
+print("Last Customer:", customers[-1])
+
+
+company = ("GJ Services", "Coimbatore", 2015)
+print("Company Details:", company)
+print("Company Name:", company[0])
+print("Location:", company[1])
+print("Establishment Year:", company[2])
+current_year = 2026
+company_age = current_year - company[2]
+print("Company Age:", company_age, "years")
+
+
+cities = {"Chennai", "Coimbatore", "Madurai", "Chennai"}
+print("Unique Cities:", cities)
+print("Total Unique Cities:", len(cities))
+cities.add("Trichy")
+print("After Adding:", cities)
+cities.remove("Madurai")
+print("After Removing:", cities)
+city = input("Enter city to check: ")
+if city in cities:
+    print("City exists")
+else:
+    print("City does not exist")
+
+customer = {
+    "Customer_ID": "C101",
+    "Name": "John",
+    "City": "Chennai",
+    "Satisfaction_Rating": 4.5
+}
+print("Customer Details:", customer)
+customer["Satisfaction_Rating"] = 4.8
+print("After Rating Update:", customer)
+customer["Membership_Type"] = "Gold"
+print("After Adding Membership Type:", customer)
+del customer["City"]
+print("After Removing City:", customer)
+print("Keys:", customer.keys())
+print("Values:", customer.values())
+
+company = ("GJ Services", "Coimbatore", 2015)
+customers = [
+    {"Customer_ID": "C101", "Name": "John", "City": "Chennai", "Satisfaction_Rating": 4.5},
+    {"Customer_ID": "C102", "Name": "Mary", "City": "Coimbatore", "Satisfaction_Rating": 4.8},
+    {"Customer_ID": "C103", "Name": "David", "City": "Madurai", "Satisfaction_Rating": 4.2},
+    {"Customer_ID": "C104", "Name": "Priya", "City": "Chennai", "Satisfaction_Rating": 4.6},
+    {"Customer_ID": "C105", "Name": "Kumar", "City": "Coimbatore", "Satisfaction_Rating": 4.1}
+]
+total_customers = len(customers)
+unique_cities = set()
+for customer in customers:
+    unique_cities.add(customer["City"])
+    
+highest_customer = customers[0]
+for customer in customers:
+    if customer["Satisfaction_Rating"] > highest_customer["Satisfaction_Rating"]:
+        highest_customer = customer
+        
+print("\nCustomer Summary Report")
+print("\nTotal Customers :", total_customers)
+print("Unique Cities :", len(unique_cities))
+
+print("\nCities:")
+for city in unique_cities:
+    print(city)
+
+print("\nHighest Satisfaction Rating:")
+print(highest_customer["Name"], "-", highest_customer["Satisfaction_Rating"])
+print("\nCompany:")
+print(company[0])
+print(company[1])
+print("Established:", company[2])
+search_id = input("\nEnter Customer ID to Search: ")
+
+found = False
+
+for customer in customers:
+    if customer["Customer_ID"] == search_id:
+        print("\nCustomer Found")
+        print(customer)
+        found = True
+        break
+
+if not found:
+    print("Customer not found")
